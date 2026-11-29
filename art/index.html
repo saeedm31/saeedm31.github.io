@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Art Saeed</title>
-<meta name="description" content="Art Saeed — photography / fotografia">
+<meta name="description" content="Art Saeed — photography and art / fotografia e arte">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -72,8 +72,13 @@ body.editing #edit{display:block}body.editing main,body.editing #about{display:n
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
 textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .msg{color:var(--accent);font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:clamp(20px,3vw,32px) max(5vw,16px) 0}
+.tabs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--mute);font-size:15px}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs small{font-size:13px;opacity:.75}
+.row select{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin-top:3px}
 .ig{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--mute)}.ig:hover{color:var(--ink)}
-.igb{display:inline-flex;align-items:center;margin-top:18px;text-decoration:none}
+.igb{display:inline-flex;align-items:center;gap:6px;margin-top:18px;text-decoration:none}
 @media(max-width:600px){.bar{flex-wrap:wrap}nav a.hide-s{display:none}.row{grid-template-columns:72px minmax(0,1fr)}.row img{width:72px;height:72px}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.lb .lc{padding:12px 8px 4px}.lb .nv{top:auto;bottom:16px;transform:none}}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}.item:hover img{transform:none}}
 </style>
@@ -83,7 +88,7 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
   <div class="bar">
     <a class="logo" href="#">Art <i>Saeed</i></a>
     <nav>
-      <a href="#gallery" data-t="nav_gallery">Gallery</a>
+      <a href="#photography" data-t="nav_gallery">Gallery</a>
       <a href="#about" class="hide-s" data-t="nav_about">About</a>
       <a class="ig" href="https://www.instagram.com/saeedjjdo/" aria-label="Instagram @saeedjjdo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
       <div class="lang" role="group" aria-label="Language">
@@ -97,26 +102,30 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 <section id="about" class="band">
   <div class="wrap">
     <h2 data-t="about_h">About</h2>
-    <p data-t="about_p">I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun.</p>
-    <a class="btn igb" href="https://www.instagram.com/saeedjjdo/"><span data-t="ig">Follow on Instagram</span> · @saeedjjdo</a>
+    <p data-t="about_p">I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. Here I share my photographs and my artwork.</p>
+    <a class="btn igb" href="https://www.instagram.com/saeedjjdo/"><span data-t="ig">Follow on Instagram</span><span>· @saeedjjdo</span></a>
   </div>
 </section>
 
 <main id="gallery">
+  <nav class="tabs" aria-label="Sections">
+    <a href="#photography" data-sec="photo"><span data-t="tab_photo">Photography</span> <small id="nPhoto"></small></a>
+    <a href="#art" data-sec="art"><span data-t="tab_art">Art &amp; graphics</span> <small id="nArt"></small></a>
+  </nav>
   <section class="band intro wrap">
-    <h1 data-t="title">Photographs</h1>
-    <p data-t="sub">Moments, places and light, collected along the way.</p>
+    <h1 id="secTitle">Photographs</h1>
+    <p id="secSub">Moments, places and light, collected along the way.</p>
   </section>
   <section class="band wrap" style="padding-top:12px">
     <div class="wall" id="wall"></div>
-    <div class="empty" id="empty" hidden data-t="empty">New photos coming soon.</div>
+    <div class="empty" id="empty" hidden>New work coming soon.</div>
   </section>
 </main>
 
 <section id="edit" class="band ed">
   <div class="wrap">
     <h2>Edit gallery</h2>
-    <p class="note">Only you use this page. Add, delete, reorder and caption photos here, then press “Copy JSON” and paste it into <b>art/photos.json</b> on GitHub. The live site updates in about a minute. Drive photos must be shared as “Anyone with the link”.</p>
+    <p class="note">Only you use this page. Add, delete, reorder, caption and choose the section for each picture here, then press “Copy JSON” and paste it into <b>art/photos.json</b> on GitHub. The live site updates in about a minute. Drive files must be shared as “Anyone with the link”.</p>
     <div class="add">
       <b>Add a photo</b>
       <input id="aLink" placeholder="Google Drive link (Share → Copy link)" autocomplete="off">
@@ -152,10 +161,11 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 <script>
 {
 const T = {
-  en:{nav_gallery:"Gallery",nav_about:"About",title:"Photographs",sub:"Moments, places and light, collected along the way.",empty:"New photos coming soon.",ig:"Follow on Instagram",about_h:"About",about_p:"I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun."},
-  pt:{nav_gallery:"Galeria",nav_about:"Sobre",title:"Fotografias",sub:"Momentos, lugares e luz, recolhidos pelo caminho.",empty:"Novas fotografias em breve.",ig:"Segue no Instagram",about_h:"Sobre",about_p:"Sou o Saeed e vivo no Porto. Formei-me em astronomia, por isso passei anos a observar a luz com atenção. Estas fotografias são onde o faço por prazer."}
+  en:{nav_gallery:"Gallery",nav_about:"About",tab_photo:"Photography",tab_art:"Art & graphics",title_photo:"Photographs",sub_photo:"Moments, places and light, collected along the way.",title_art:"Art & graphics",sub_art:"Paintings, drawings and digital work.",empty:"New work coming soon.",ig:"Follow on Instagram",about_h:"About",about_p:"I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. Here I share my photographs and my artwork."},
+  pt:{nav_gallery:"Galeria",nav_about:"Sobre",tab_photo:"Fotografia",tab_art:"Arte e gráfica",title_photo:"Fotografias",sub_photo:"Momentos, lugares e luz, recolhidos pelo caminho.",title_art:"Arte e gráfica",sub_art:"Pinturas, desenhos e trabalho digital.",empty:"Novos trabalhos em breve.",ig:"Segue no Instagram",about_h:"Sobre",about_p:"Sou o Saeed e vivo no Porto. Formei-me em astronomia, por isso passei anos a observar a luz com atenção. Aqui partilho as minhas fotografias e os meus trabalhos de arte."}
 };
-let lang = "en", photos = [], cur = 0;
+let lang = "en", photos = [], cur = 0, sec = "photo", view = [];
+const catOf = p => p.cat === "art" ? "art" : "photo";
 try { lang = localStorage.getItem("artsaeed-lang") || ((navigator.language||"").startsWith("pt") ? "pt" : "en"); } catch(e) {}
 
 // Google Drive link or id -> image URL
@@ -174,8 +184,15 @@ function applyLang(){
 const wall = document.getElementById("wall");
 function render(){
   wall.textContent = "";
-  document.getElementById("empty").hidden = photos.length > 0;
-  photos.forEach((p, i) => {
+  view = photos.filter(p => catOf(p) === sec);
+  const nA = photos.filter(p => catOf(p) === "art").length;
+  document.getElementById("nPhoto").textContent = photos.length - nA;
+  document.getElementById("nArt").textContent = nA;
+  document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.sec === sec ? "page" : "false"));
+  document.getElementById("secTitle").textContent = T[lang]["title_" + sec];
+  document.getElementById("secSub").textContent = T[lang]["sub_" + sec];
+  const em = document.getElementById("empty"); em.hidden = view.length > 0; em.textContent = T[lang].empty;
+  view.forEach((p, i) => {
     const f = el("figure", "item"); f.tabIndex = 0; f.setAttribute("role","button");
     const box = el("div", "ph"), img = el("img");
     img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
@@ -194,10 +211,10 @@ function render(){
 const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
 let lastFocus = null;
 function show(i){
-  cur = (i + photos.length) % photos.length; const p = photos[cur], c = capOf(p);
+  cur = (i + view.length) % view.length; const p = view[cur], c = capOf(p);
   lbImg.src = src(p, 2400); lbImg.alt = c.t || "Photo"; lbImg.referrerPolicy = "no-referrer";
   lbCap.textContent = ""; if (c.t) lbCap.append(el("b", "", c.t)); if (c.n) lbCap.append(el("span", "", c.n));
-  document.getElementById("lbCt").textContent = `${cur + 1} / ${photos.length}`;
+  document.getElementById("lbCt").textContent = `${cur + 1} / ${view.length}`;
 }
 function openLb(i){ lastFocus = document.activeElement; show(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; document.getElementById("lbX").focus(); }
 function closeLb(){ lb.classList.remove("on"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
@@ -218,7 +235,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 
 // editor (open with #edit)
 const rows = document.getElementById("rows"), json = document.getElementById("json");
-const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "" }; if (p.note) o.note = p.note; return o; });
+const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "" }; if (p.note) o.note = p.note; if (p.cat === "art") o.cat = "art"; return o; });
 function renderEd(){
   rows.textContent = "";
   photos.forEach((p, i) => {
@@ -227,6 +244,10 @@ function renderEd(){
     const fld = (lab, val, set) => { const l = el("label", "", lab), inp = el("input"); inp.value = val || ""; inp.oninput = () => { set(inp.value); sync(); render(); }; l.append(inp); return l; };
     p.caption = p.caption || {};
     mid.append(fld("English", p.caption.en, v => p.caption.en = v), fld("Português", p.caption.pt, v => p.caption.pt = v), fld("Place / year", p.note, v => p.note = v));
+    const sl = el("label", "", "Section"), sel = el("select");
+    [["photo","Photography"],["art","Art & graphics"]].forEach(([v,t]) => { const o = el("option", "", t); o.value = v; sel.append(o); });
+    sel.value = catOf(p); sel.onchange = () => { if (sel.value === "art") p.cat = "art"; else delete p.cat; sync(); render(); };
+    sl.append(sel); mid.append(sl);
     const a = el("div", "acts");
     const b = (t, fn, lab) => { const x = el("button", "btn sm", t); x.type = "button"; x.setAttribute("aria-label", lab); x.onclick = fn; return x; };
     a.append(
@@ -252,7 +273,7 @@ document.getElementById("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(json.value); m.textContent = "Copied. Paste it into art/photos.json on GitHub."; }
   catch(e) { json.select(); m.textContent = "Select-all and copy the text below."; }
 };
-function route(){ const ed = location.hash === "#edit"; document.body.classList.toggle("editing", ed); if (ed) renderEd(); }
+function route(){ const h = location.hash, ed = h === "#edit"; document.body.classList.toggle("editing", ed); if (ed) { renderEd(); return; } const ns = h === "#art" ? "art" : (h === "#photography" ? "photo" : sec); if (ns !== sec) { sec = ns; render(); } }
 window.addEventListener("hashchange", route);
 
 // load data
