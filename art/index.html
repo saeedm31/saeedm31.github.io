@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#ededed);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e6e6,#2a2a2a);--accent:light-dark(#1d4f9a,#7fa6e6);--card:light-dark(#f5f5f5,#1a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -26,11 +27,11 @@ nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:va
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .lang button{border:0;background:none;padding:8px 13px;min-height:40px;font-size:14px;color:var(--mute)}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.intro{padding-bottom:8px}
+.intro{padding-bottom:8px;max-width:1080px}
 .intro h1{font:500 clamp(34px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;text-wrap:balance}
 .intro p{margin:0;color:var(--mute);max-width:60ch}
-.wall{columns:3 300px;column-gap:clamp(14px,2vw,28px)}
-.item{break-inside:avoid;margin:0 0 clamp(22px,3vw,40px);cursor:zoom-in}
+.wall{columns:3;column-gap:clamp(8px,1.6vw,20px);max-width:1080px;margin:0 auto}
+.item{break-inside:avoid;margin:0 0 clamp(8px,1.6vw,20px);cursor:zoom-in}
 .ph{background:var(--card);overflow:hidden;border-radius:2px}
 .ph img{display:block;width:100%;height:auto;transition:transform .6s ease,opacity .5s;opacity:0}
 .ph img.ok{opacity:1}
@@ -38,10 +39,12 @@ nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:va
 .cap{padding-top:10px;font-size:14px;color:var(--mute)}
 .cap b{display:block;font:500 19px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
 .empty{padding:60px 0;color:var(--mute);text-align:center}
-#about{border-top:1px solid var(--line)}
+#about{border-bottom:1px solid var(--line);padding-bottom:clamp(22px,3vw,40px)}
+#about .wrap{max-width:1080px}
 #about h2{font:500 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
 #about p{max-width:62ch;margin:0;color:var(--mute)}
 footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* lightbox */
 .lb{position:fixed;inset:0;z-index:20;background:rgba(8,8,8,.96);color:#eee;display:none;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top)) 16px 16px}
 .lb.on{display:grid}
 .lb figure{margin:0;display:grid;place-items:center;min-height:0}
@@ -52,6 +55,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1p
 .lb .x{top:max(14px,env(safe-area-inset-top));right:14px}
 .lb .nv{top:50%;transform:translateY(-50%)}.lb .pv{left:12px}.lb .nx{right:12px}
 .lb .ct{position:absolute;top:max(26px,env(safe-area-inset-top));left:20px;font-size:13px;color:#888}
+/* editor */
 #edit{display:none}
 body.editing #edit{display:block}body.editing main,body.editing #about{display:none}
 .ed h2{font:500 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
@@ -68,6 +72,8 @@ body.editing #edit{display:block}body.editing main,body.editing #about{display:n
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
 textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .msg{color:var(--accent);font-size:14px}
+.ig{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--mute)}.ig:hover{color:var(--ink)}
+.igb{display:inline-flex;align-items:center;margin-top:18px;text-decoration:none}
 @media(max-width:600px){.bar{flex-wrap:wrap}nav a.hide-s{display:none}.row{grid-template-columns:72px minmax(0,1fr)}.row img{width:72px;height:72px}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.lb .lc{padding:12px 8px 4px}.lb .nv{top:auto;bottom:16px;transform:none}}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}.item:hover img{transform:none}}
 </style>
@@ -79,6 +85,7 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
     <nav>
       <a href="#gallery" data-t="nav_gallery">Gallery</a>
       <a href="#about" class="hide-s" data-t="nav_about">About</a>
+      <a class="ig" href="https://www.instagram.com/saeedjjdo/" aria-label="Instagram @saeedjjdo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="pt" aria-pressed="false">PT</button>
@@ -86,6 +93,14 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
     </nav>
   </div>
 </header>
+
+<section id="about" class="band">
+  <div class="wrap">
+    <h2 data-t="about_h">About</h2>
+    <p data-t="about_p">I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun.</p>
+    <a class="btn igb" href="https://www.instagram.com/saeedjjdo/"><span data-t="ig">Follow on Instagram</span> · @saeedjjdo</a>
+  </div>
+</section>
 
 <main id="gallery">
   <section class="band intro wrap">
@@ -97,13 +112,6 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
     <div class="empty" id="empty" hidden data-t="empty">New photos coming soon.</div>
   </section>
 </main>
-
-<section id="about" class="band">
-  <div class="wrap">
-    <h2 data-t="about_h">About</h2>
-    <p data-t="about_p">I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun.</p>
-  </div>
-</section>
 
 <section id="edit" class="band ed">
   <div class="wrap">
@@ -129,7 +137,7 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 
 <footer>
   <span>© <span id="yr"></span> Art Saeed</span>
-  <span>Porto, Portugal</span>
+  <span><a href="https://www.instagram.com/saeedjjdo/">Instagram @saeedjjdo</a> · Porto, Portugal</span>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
@@ -144,12 +152,13 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 <script>
 {
 const T = {
-  en:{nav_gallery:"Gallery",nav_about:"About",title:"Photographs",sub:"Moments, places and light, collected along the way.",empty:"New photos coming soon.",about_h:"About",about_p:"I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun."},
-  pt:{nav_gallery:"Galeria",nav_about:"Sobre",title:"Fotografias",sub:"Momentos, lugares e luz, recolhidos pelo caminho.",empty:"Novas fotografias em breve.",about_h:"Sobre",about_p:"Sou o Saeed e vivo no Porto. Formei-me em astronomia, por isso passei anos a observar a luz com atenção. Estas fotografias são onde o faço por prazer."}
+  en:{nav_gallery:"Gallery",nav_about:"About",title:"Photographs",sub:"Moments, places and light, collected along the way.",empty:"New photos coming soon.",ig:"Follow on Instagram",about_h:"About",about_p:"I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun."},
+  pt:{nav_gallery:"Galeria",nav_about:"Sobre",title:"Fotografias",sub:"Momentos, lugares e luz, recolhidos pelo caminho.",empty:"Novas fotografias em breve.",ig:"Segue no Instagram",about_h:"Sobre",about_p:"Sou o Saeed e vivo no Porto. Formei-me em astronomia, por isso passei anos a observar a luz com atenção. Estas fotografias são onde o faço por prazer."}
 };
 let lang = "en", photos = [], cur = 0;
 try { lang = localStorage.getItem("artsaeed-lang") || ((navigator.language||"").startsWith("pt") ? "pt" : "en"); } catch(e) {}
 
+// Google Drive link or id -> image URL
 const driveId = s => { s = String(s||"").trim(); const m = s.match(/\/d\/([\w-]{10,})/) || s.match(/[?&]id=([\w-]{10,})/); return m ? m[1] : (/^[\w-]{10,}$/.test(s) ? s : ""); };
 const src = (p, w) => { if (p.src) return p.src; const id = driveId(p.drive); return id ? `https://lh3.googleusercontent.com/d/${id}=w${w}` : ""; };
 const capOf = p => { const c = p.caption || {}; return { t: c[lang] || c.en || c.pt || "", n: p.note || "" }; };
@@ -181,11 +190,12 @@ function render(){
   });
 }
 
+// lightbox
 const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
 let lastFocus = null;
 function show(i){
   cur = (i + photos.length) % photos.length; const p = photos[cur], c = capOf(p);
-  lbImg.referrerPolicy = "no-referrer"; lbImg.src = src(p, 2400); lbImg.alt = c.t || "Photo";
+  lbImg.src = src(p, 2400); lbImg.alt = c.t || "Photo"; lbImg.referrerPolicy = "no-referrer";
   lbCap.textContent = ""; if (c.t) lbCap.append(el("b", "", c.t)); if (c.n) lbCap.append(el("span", "", c.n));
   document.getElementById("lbCt").textContent = `${cur + 1} / ${photos.length}`;
 }
@@ -206,12 +216,13 @@ lb.addEventListener("touchend", e => { if (sx == null) return; const d = e.chang
 document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("artsaeed-lang", lang); } catch(e) {} applyLang(); });
 document.getElementById("yr").textContent = new Date().getFullYear();
 
+// editor (open with #edit)
 const rows = document.getElementById("rows"), json = document.getElementById("json");
 const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "" }; if (p.note) o.note = p.note; return o; });
 function renderEd(){
   rows.textContent = "";
   photos.forEach((p, i) => {
-    const r = el("div", "row"), im = el("img"); im.referrerPolicy = "no-referrer"; im.loading = "lazy"; im.src = src(p, 300); im.alt = "";
+    const r = el("div", "row"), im = el("img"); im.src = src(p, 300); im.alt = ""; im.referrerPolicy = "no-referrer"; im.loading = "lazy";
     const mid = el("div");
     const fld = (lab, val, set) => { const l = el("label", "", lab), inp = el("input"); inp.value = val || ""; inp.oninput = () => { set(inp.value); sync(); render(); }; l.append(inp); return l; };
     p.caption = p.caption || {};
@@ -244,6 +255,7 @@ document.getElementById("copy").onclick = async () => {
 function route(){ const ed = location.hash === "#edit"; document.body.classList.toggle("editing", ed); if (ed) renderEd(); }
 window.addEventListener("hashchange", route);
 
+// load data
 (async () => {
   try {
     if (Array.isArray(window.PHOTOS)) photos = window.PHOTOS;
