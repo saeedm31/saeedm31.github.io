@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Saeed</title>
+<meta name="description" content="Art Saeed — photography / fotografia">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#ededed);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e6e6,#2a2a2a);--accent:light-dark(#1d4f9a,#7fa6e6);--card:light-dark(#f5f5f5,#1a1a1a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:1400px;margin:0 auto}
+.logo{font:600 clamp(26px,3.4vw,34px)/1 "Cormorant Garamond",Georgia,serif;text-decoration:none;letter-spacing:.01em}
+.logo i{font-weight:500;color:var(--accent)}
+nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;padding:8px 13px;min-height:40px;font-size:14px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.intro{padding-bottom:8px}
+.intro h1{font:500 clamp(34px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.intro p{margin:0;color:var(--mute);max-width:60ch}
+.wall{columns:3 300px;column-gap:clamp(14px,2vw,28px)}
+.item{break-inside:avoid;margin:0 0 clamp(22px,3vw,40px);cursor:zoom-in}
+.ph{background:var(--card);overflow:hidden;border-radius:2px}
+.ph img{display:block;width:100%;height:auto;transition:transform .6s ease,opacity .5s;opacity:0}
+.ph img.ok{opacity:1}
+.item:hover img{transform:scale(1.02)}
+.cap{padding-top:10px;font-size:14px;color:var(--mute)}
+.cap b{display:block;font:500 19px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.empty{padding:60px 0;color:var(--mute);text-align:center}
+#about{border-top:1px solid var(--line)}
+#about h2{font:500 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
+#about p{max-width:62ch;margin:0;color:var(--mute)}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(8,8,8,.96);color:#eee;display:none;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top)) 16px 16px}
+.lb.on{display:grid}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;display:block}
+.lb .lc{text-align:center;padding:12px 60px 4px;font-size:14px;color:#aaa;min-height:56px}
+.lb .lc b{display:block;font:500 21px/1.3 "Cormorant Garamond",Georgia,serif;color:#fff}
+.lb .x,.lb .nv{position:absolute;background:rgba(255,255,255,.08);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;line-height:1}
+.lb .x{top:max(14px,env(safe-area-inset-top));right:14px}
+.lb .nv{top:50%;transform:translateY(-50%)}.lb .pv{left:12px}.lb .nx{right:12px}
+.lb .ct{position:absolute;top:max(26px,env(safe-area-inset-top));left:20px;font-size:13px;color:#888}
+#edit{display:none}
+body.editing #edit{display:block}body.editing main,body.editing #about{display:none}
+.ed h2{font:500 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+.ed p.note{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.row img{width:96px;height:96px;object-fit:cover;background:var(--card);border-radius:2px}
+.row label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.row input,.add input{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin-top:3px}
+.acts{display:flex;flex-direction:column;gap:6px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 14px;min-height:44px;font-size:15px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:6px 12px}
+.add{background:var(--card);padding:18px;border-radius:10px;margin:22px 0;display:grid;gap:10px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.msg{color:var(--accent);font-size:14px}
+@media(max-width:600px){.bar{flex-wrap:wrap}nav a.hide-s{display:none}.row{grid-template-columns:72px minmax(0,1fr)}.row img{width:72px;height:72px}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.lb .lc{padding:12px 8px 4px}.lb .nv{top:auto;bottom:16px;transform:none}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}.item:hover img{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#">Art <i>Saeed</i></a>
+    <nav>
+      <a href="#gallery" data-t="nav_gallery">Gallery</a>
+      <a href="#about" class="hide-s" data-t="nav_about">About</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="gallery">
+  <section class="band intro wrap">
+    <h1 data-t="title">Photographs</h1>
+    <p data-t="sub">Moments, places and light, collected along the way.</p>
+  </section>
+  <section class="band wrap" style="padding-top:12px">
+    <div class="wall" id="wall"></div>
+    <div class="empty" id="empty" hidden data-t="empty">New photos coming soon.</div>
+  </section>
+</main>
+
+<section id="about" class="band">
+  <div class="wrap">
+    <h2 data-t="about_h">About</h2>
+    <p data-t="about_p">I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun.</p>
+  </div>
+</section>
+
+<section id="edit" class="band ed">
+  <div class="wrap">
+    <h2>Edit gallery</h2>
+    <p class="note">Only you use this page. Add, delete, reorder and caption photos here, then press “Copy JSON” and paste it into <b>art/photos.json</b> on GitHub. The live site updates in about a minute. Drive photos must be shared as “Anyone with the link”.</p>
+    <div class="add">
+      <b>Add a photo</b>
+      <input id="aLink" placeholder="Google Drive link (Share → Copy link)" autocomplete="off">
+      <input id="aEn" placeholder="Caption — English (optional)">
+      <input id="aPt" placeholder="Legenda — Português (opcional)">
+      <input id="aNote" placeholder="Place / year, e.g. Porto, 2026 (optional)">
+      <div><button class="btn pri" id="aBtn" type="button">Add photo</button> <span class="msg" id="aMsg"></span></div>
+    </div>
+    <div id="rows"></div>
+    <div class="tools">
+      <button class="btn pri" id="copy" type="button">Copy JSON</button>
+      <a class="btn" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Back to gallery</a>
+      <span class="msg" id="cMsg"></span>
+    </div>
+    <textarea id="json" readonly aria-label="photos.json"></textarea>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> Art Saeed</span>
+  <span>Porto, Portugal</span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <span class="ct" id="lbCt"></span>
+  <button class="x" id="lbX" type="button" aria-label="Close">✕</button>
+  <button class="nv pv" id="lbP" type="button" aria-label="Previous">‹</button>
+  <button class="nv nx" id="lbN" type="button" aria-label="Next">›</button>
+  <figure><img id="lbImg" alt=""></figure>
+  <div class="lc" id="lbCap"></div>
+</div>
+
+<script>
+{
+const T = {
+  en:{nav_gallery:"Gallery",nav_about:"About",title:"Photographs",sub:"Moments, places and light, collected along the way.",empty:"New photos coming soon.",about_h:"About",about_p:"I’m Saeed, based in Porto, Portugal. I trained as an astronomer, so I have spent years looking closely at light. These photographs are where I do that for fun."},
+  pt:{nav_gallery:"Galeria",nav_about:"Sobre",title:"Fotografias",sub:"Momentos, lugares e luz, recolhidos pelo caminho.",empty:"Novas fotografias em breve.",about_h:"Sobre",about_p:"Sou o Saeed e vivo no Porto. Formei-me em astronomia, por isso passei anos a observar a luz com atenção. Estas fotografias são onde o faço por prazer."}
+};
+let lang = "en", photos = [], cur = 0;
+try { lang = localStorage.getItem("artsaeed-lang") || ((navigator.language||"").startsWith("pt") ? "pt" : "en"); } catch(e) {}
+
+const driveId = s => { s = String(s||"").trim(); const m = s.match(/\/d\/([\w-]{10,})/) || s.match(/[?&]id=([\w-]{10,})/); return m ? m[1] : (/^[\w-]{10,}$/.test(s) ? s : ""); };
+const src = (p, w) => { if (p.src) return p.src; const id = driveId(p.drive); return id ? `https://lh3.googleusercontent.com/d/${id}=w${w}` : ""; };
+const capOf = p => { const c = p.caption || {}; return { t: c[lang] || c.en || c.pt || "", n: p.note || "" }; };
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => { const v = T[lang][e.dataset.t]; if (v) e.textContent = v; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  render(); if (lb.classList.contains("on")) show(cur);
+}
+
+const wall = document.getElementById("wall");
+function render(){
+  wall.textContent = "";
+  document.getElementById("empty").hidden = photos.length > 0;
+  photos.forEach((p, i) => {
+    const f = el("figure", "item"); f.tabIndex = 0; f.setAttribute("role","button");
+    const box = el("div", "ph"), img = el("img");
+    img.loading = "lazy"; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+    const c = capOf(p); img.alt = c.t || "Photo";
+    img.onload = () => img.classList.add("ok");
+    img.src = src(p, 1200);
+    box.append(img); f.append(box);
+    if (c.t || c.n) { const fc = el("figcaption", "cap"); if (c.t) fc.append(el("b", "", c.t)); if (c.n) fc.append(el("span", "", c.n)); f.append(fc); }
+    f.onclick = () => openLb(i);
+    f.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); } };
+    wall.append(f);
+  });
+}
+
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+let lastFocus = null;
+function show(i){
+  cur = (i + photos.length) % photos.length; const p = photos[cur], c = capOf(p);
+  lbImg.referrerPolicy = "no-referrer"; lbImg.src = src(p, 2400); lbImg.alt = c.t || "Photo";
+  lbCap.textContent = ""; if (c.t) lbCap.append(el("b", "", c.t)); if (c.n) lbCap.append(el("span", "", c.n));
+  document.getElementById("lbCt").textContent = `${cur + 1} / ${photos.length}`;
+}
+function openLb(i){ lastFocus = document.activeElement; show(i); lb.classList.add("on"); document.body.style.overflow = "hidden"; document.getElementById("lbX").focus(); }
+function closeLb(){ lb.classList.remove("on"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+document.getElementById("lbX").onclick = closeLb;
+document.getElementById("lbP").onclick = () => show(cur - 1);
+document.getElementById("lbN").onclick = () => show(cur + 1);
+lb.onclick = e => { if (e.target === lb || e.target.tagName === "FIGURE") closeLb(); };
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("on")) return;
+  if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") show(cur - 1); else if (e.key === "ArrowRight") show(cur + 1);
+});
+let sx = null;
+lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener("touchend", e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); sx = null; });
+
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem("artsaeed-lang", lang); } catch(e) {} applyLang(); });
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const rows = document.getElementById("rows"), json = document.getElementById("json");
+const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "" }; if (p.note) o.note = p.note; return o; });
+function renderEd(){
+  rows.textContent = "";
+  photos.forEach((p, i) => {
+    const r = el("div", "row"), im = el("img"); im.referrerPolicy = "no-referrer"; im.loading = "lazy"; im.src = src(p, 300); im.alt = "";
+    const mid = el("div");
+    const fld = (lab, val, set) => { const l = el("label", "", lab), inp = el("input"); inp.value = val || ""; inp.oninput = () => { set(inp.value); sync(); render(); }; l.append(inp); return l; };
+    p.caption = p.caption || {};
+    mid.append(fld("English", p.caption.en, v => p.caption.en = v), fld("Português", p.caption.pt, v => p.caption.pt = v), fld("Place / year", p.note, v => p.note = v));
+    const a = el("div", "acts");
+    const b = (t, fn, lab) => { const x = el("button", "btn sm", t); x.type = "button"; x.setAttribute("aria-label", lab); x.onclick = fn; return x; };
+    a.append(
+      b("↑", () => { if (i > 0) { [photos[i-1], photos[i]] = [photos[i], photos[i-1]]; upd(); } }, "Move up"),
+      b("↓", () => { if (i < photos.length - 1) { [photos[i+1], photos[i]] = [photos[i], photos[i+1]]; upd(); } }, "Move down"),
+      b("Delete", () => { photos.splice(i, 1); upd(); }, "Delete photo")
+    );
+    r.append(im, mid, a); rows.append(r);
+  });
+  sync();
+}
+const sync = () => { json.value = JSON.stringify(clean(), null, 2); };
+const upd = () => { render(); renderEd(); };
+document.getElementById("aBtn").onclick = () => {
+  const link = document.getElementById("aLink").value, msg = document.getElementById("aMsg");
+  if (!driveId(link)) { msg.textContent = "That doesn’t look like a Google Drive link."; return; }
+  photos.unshift({ drive: link.trim(), caption: { en: document.getElementById("aEn").value.trim(), pt: document.getElementById("aPt").value.trim() }, note: document.getElementById("aNote").value.trim() });
+  ["aLink","aEn","aPt","aNote"].forEach(id => document.getElementById(id).value = "");
+  msg.textContent = "Added. Remember to Copy JSON."; upd();
+};
+document.getElementById("copy").onclick = async () => {
+  const m = document.getElementById("cMsg");
+  try { await navigator.clipboard.writeText(json.value); m.textContent = "Copied. Paste it into art/photos.json on GitHub."; }
+  catch(e) { json.select(); m.textContent = "Select-all and copy the text below."; }
+};
+function route(){ const ed = location.hash === "#edit"; document.body.classList.toggle("editing", ed); if (ed) renderEd(); }
+window.addEventListener("hashchange", route);
+
+(async () => {
+  try {
+    if (Array.isArray(window.PHOTOS)) photos = window.PHOTOS;
+    else { const r = await fetch("photos.json?v=" + Date.now()); photos = r.ok ? await r.json() : []; }
+  } catch(e) { photos = []; }
+  if (!Array.isArray(photos)) photos = [];
+  applyLang(); route();
+})();
+}
+</script>
+</body>
+</html>
