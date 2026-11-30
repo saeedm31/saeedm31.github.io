@@ -76,10 +76,15 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 .tabs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--mute);font-size:15px}
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tabs small{font-size:13px;opacity:.75}
+.subs{display:flex;gap:6px;flex-wrap:wrap;max-width:1080px;margin:12px auto 0;padding:0 max(5vw,16px)}
+.subs[hidden]{display:none}
+.subs a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:99px;text-decoration:none;color:var(--mute);font-size:14px;border:1px solid transparent}
+.subs a[aria-current=page]{border-color:var(--ink);color:var(--ink)}
+.subs small{font-size:12px;opacity:.75}
 .row select{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin-top:3px}
 .ig{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--mute)}.ig:hover{color:var(--ink)}
 .igb{display:inline-flex;align-items:center;gap:6px;margin-top:18px;text-decoration:none}
-@media(max-width:600px){.bar{flex-wrap:wrap}nav a.hide-s{display:none}.row{grid-template-columns:72px minmax(0,1fr)}.row img{width:72px;height:72px}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.lb .lc{padding:12px 8px 4px}.lb .nv{top:auto;bottom:16px;transform:none}}
+@media(max-width:600px){.cap{padding-top:6px;font-size:11px;line-height:1.35}.cap b{font-size:14px;line-height:1.25}.bar{flex-wrap:wrap}nav a.hide-s{display:none}.row{grid-template-columns:72px minmax(0,1fr)}.row img{width:72px;height:72px}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.lb .lc{padding:12px 8px 4px}.lb .nv{top:auto;bottom:16px;transform:none}}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}.item:hover img{transform:none}}
 </style>
 </head>
@@ -111,6 +116,11 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
   <nav class="tabs" aria-label="Sections">
     <a href="#photography" data-sec="photo"><span data-t="tab_photo">Photography</span> <small id="nPhoto"></small></a>
     <a href="#art" data-sec="art"><span data-t="tab_art">Art &amp; graphics</span> <small id="nArt"></small></a>
+  </nav>
+  <nav class="subs" id="subs" aria-label="Photography">
+    <a href="#photography" data-sub="all"><span data-t="sub_all">All</span> <small id="nAll"></small></a>
+    <a href="#bw" data-sub="bw"><span data-t="sub_bw">Black &amp; white</span> <small id="nBw"></small></a>
+    <a href="#color" data-sub="color"><span data-t="sub_color">Colour</span> <small id="nColor"></small></a>
   </nav>
   <section class="band intro wrap">
     <h1 id="secTitle">Photographs</h1>
@@ -161,10 +171,10 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 <script>
 {
 const T = {
-  en:{nav_gallery:"Gallery",nav_about:"About",tab_photo:"Photography",tab_art:"Art & graphics",title_photo:"Photographs",sub_photo:"Moments, places and light, collected along the way.",title_art:"Art & graphics",sub_art:"Paintings, drawings and digital work.",empty:"New work coming soon.",ig:"Follow on Instagram",about_h:"About",about_p:"I’m Saeed, an applied data scientist based in Porto, Portugal, and a former astronomer. I spent years studying the light of distant stars. Now I work with data, and in my free time I follow light with a camera and a brush. Here I share my photographs and my artwork."},
-  pt:{nav_gallery:"Galeria",nav_about:"Sobre",tab_photo:"Fotografia",tab_art:"Arte e gráfica",title_photo:"Fotografias",sub_photo:"Momentos, lugares e luz, recolhidos pelo caminho.",title_art:"Arte e gráfica",sub_art:"Pinturas, desenhos e trabalho digital.",empty:"Novos trabalhos em breve.",ig:"Segue no Instagram",about_h:"Sobre",about_p:"Sou o Saeed, cientista de dados aplicado, a viver no Porto, e antigo astrónomo. Passei anos a estudar a luz de estrelas distantes. Hoje trabalho com dados e, nos tempos livres, sigo a luz com a câmara e o pincel. Aqui partilho as minhas fotografias e os meus trabalhos de arte."}
+  en:{nav_gallery:"Gallery",nav_about:"About",tab_photo:"Photography",tab_art:"Art & graphics",title_photo:"Photographs",sub_photo:"Moments, places and light, collected along the way.",title_art:"Art & graphics",sub_art:"Paintings, drawings and digital work.",empty:"New work coming soon.",sub_all:"All",sub_bw:"Black & white",sub_color:"Colour",ig:"Follow on Instagram",about_h:"About",about_p:"I’m Saeed, an applied data scientist based in Porto, Portugal, and a former astronomer. I spent years studying the light of distant stars. Now I work with data, and in my free time I follow light with a camera and a brush. Here I share my photographs and my artwork."},
+  pt:{nav_gallery:"Galeria",nav_about:"Sobre",tab_photo:"Fotografia",tab_art:"Arte e gráfica",title_photo:"Fotografias",sub_photo:"Momentos, lugares e luz, recolhidos pelo caminho.",title_art:"Arte e gráfica",sub_art:"Pinturas, desenhos e trabalho digital.",empty:"Novos trabalhos em breve.",sub_all:"Todas",sub_bw:"Preto e branco",sub_color:"Cor",ig:"Segue no Instagram",about_h:"Sobre",about_p:"Sou o Saeed, cientista de dados aplicado, a viver no Porto, e antigo astrónomo. Passei anos a estudar a luz de estrelas distantes. Hoje trabalho com dados e, nos tempos livres, sigo a luz com a câmara e o pincel. Aqui partilho as minhas fotografias e os meus trabalhos de arte."}
 };
-let lang = "en", photos = [], cur = 0, sec = "photo", view = [];
+let lang = "en", photos = [], cur = 0, sec = "photo", sub = "all", view = [];
 const catOf = p => p.cat === "art" ? "art" : "photo";
 try { lang = localStorage.getItem("artsaeed-lang") || ((navigator.language||"").startsWith("pt") ? "pt" : "en"); } catch(e) {}
 
@@ -184,8 +194,14 @@ function applyLang(){
 const wall = document.getElementById("wall");
 function render(){
   wall.textContent = "";
-  view = photos.filter(p => catOf(p) === sec);
-  const nA = photos.filter(p => catOf(p) === "art").length;
+  const ph = photos.filter(p => catOf(p) === "photo"), bwN = ph.filter(p => p.tone === "bw").length;
+  view = sec === "art" ? photos.filter(p => catOf(p) === "art") : ph.filter(p => sub === "all" || (sub === "bw" ? p.tone === "bw" : p.tone !== "bw"));
+  const nA = photos.length - ph.length;
+  document.getElementById("subs").hidden = sec !== "photo";
+  document.getElementById("nAll").textContent = ph.length;
+  document.getElementById("nBw").textContent = bwN;
+  document.getElementById("nColor").textContent = ph.length - bwN;
+  document.querySelectorAll(".subs a").forEach(a => a.setAttribute("aria-current", a.dataset.sub === sub ? "page" : "false"));
   document.getElementById("nPhoto").textContent = photos.length - nA;
   document.getElementById("nArt").textContent = nA;
   document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.sec === sec ? "page" : "false"));
@@ -235,7 +251,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 
 // editor (open with #edit)
 const rows = document.getElementById("rows"), json = document.getElementById("json");
-const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "" }; if (p.note) o.note = p.note; if (p.cat === "art") o.cat = "art"; return o; });
+const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "" }; if (p.note) o.note = p.note; if (p.cat === "art") o.cat = "art"; if (p.tone) o.tone = p.tone; return o; });
 function renderEd(){
   rows.textContent = "";
   photos.forEach((p, i) => {
@@ -245,8 +261,9 @@ function renderEd(){
     p.caption = p.caption || {};
     mid.append(fld("English", p.caption.en, v => p.caption.en = v), fld("Português", p.caption.pt, v => p.caption.pt = v), fld("Place / year", p.note, v => p.note = v));
     const sl = el("label", "", "Section"), sel = el("select");
-    [["photo","Photography"],["art","Art & graphics"]].forEach(([v,t]) => { const o = el("option", "", t); o.value = v; sel.append(o); });
-    sel.value = catOf(p); sel.onchange = () => { if (sel.value === "art") p.cat = "art"; else delete p.cat; sync(); render(); };
+    [["bw","Photography · black & white"],["color","Photography · colour"],["art","Art & graphics"]].forEach(([v,t]) => { const o = el("option", "", t); o.value = v; sel.append(o); });
+    sel.value = catOf(p) === "art" ? "art" : (p.tone === "bw" ? "bw" : "color");
+    sel.onchange = () => { if (sel.value === "art") { p.cat = "art"; delete p.tone; } else { delete p.cat; p.tone = sel.value; } sync(); render(); };
     sl.append(sel); mid.append(sl);
     const a = el("div", "acts");
     const b = (t, fn, lab) => { const x = el("button", "btn sm", t); x.type = "button"; x.setAttribute("aria-label", lab); x.onclick = fn; return x; };
@@ -273,7 +290,7 @@ document.getElementById("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(json.value); m.textContent = "Copied. Paste it into art/photos.json on GitHub."; }
   catch(e) { json.select(); m.textContent = "Select-all and copy the text below."; }
 };
-function route(){ const h = location.hash, ed = h === "#edit"; document.body.classList.toggle("editing", ed); if (ed) { renderEd(); return; } const ns = h === "#art" ? "art" : (h === "#photography" ? "photo" : sec); if (ns !== sec) { sec = ns; render(); } }
+function route(){ const h = location.hash, ed = h === "#edit"; document.body.classList.toggle("editing", ed); if (ed) { renderEd(); return; } const m = {"#art":["art","all"],"#photography":["photo","all"],"#bw":["photo","bw"],"#color":["photo","color"]}[h]; if (m && (m[0] !== sec || m[1] !== sub)) { [sec, sub] = m; render(); } }
 window.addEventListener("hashchange", route);
 
 // load data
