@@ -7,7 +7,7 @@
 <meta name="description" content="Art Saeed — photography and art / fotografia e arte">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&family=Vazirmatn:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#ededed);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e6e6e6,#2a2a2a);--accent:light-dark(#1d4f9a,#7fa6e6);--card:light-dark(#f5f5f5,#1a1a1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -85,6 +85,13 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 .ig{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;color:var(--mute)}.ig:hover{color:var(--ink)}
 .igb{display:inline-flex;align-items:center;gap:6px;margin-top:18px;text-decoration:none}
 @media(max-width:600px){.cap{padding-top:6px;font-size:11px;line-height:1.35}.cap b{font-size:14px;line-height:1.25}.bar{flex-wrap:wrap}nav a.hide-s{display:none}.row{grid-template-columns:72px minmax(0,1fr)}.row img{width:72px;height:72px}.acts{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.lb .lc{padding:12px 8px 4px}.lb .nv{top:auto;bottom:16px;transform:none}}
+:root[lang=fa] body{font-family:Vazirmatn,Tahoma,sans-serif}
+:root[lang=fa] .intro h1,:root[lang=fa] #about h2,:root[lang=fa] .cap b,:root[lang=fa] .lb .lc b{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:600;letter-spacing:0}
+:root[lang=fa] .intro h1{font-size:clamp(28px,4vw,42px);line-height:1.3}
+:root[lang=fa] .cap b{font-size:16px;line-height:1.6}
+:root[lang=fa] #about p,:root[lang=fa] .intro p{line-height:1.9}
+.logo,.lang{direction:ltr}
+@media(max-width:600px){:root[lang=fa] .cap b{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}.item:hover img{transform:none}}
 </style>
 </head>
@@ -99,6 +106,7 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" data-lang="fa" aria-pressed="false" lang="fa">فا</button>
       </div>
     </nav>
   </div>
@@ -141,6 +149,7 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
       <input id="aLink" placeholder="Google Drive link (Share → Copy link)" autocomplete="off">
       <input id="aEn" placeholder="Caption — English (optional)">
       <input id="aPt" placeholder="Legenda — Português (opcional)">
+      <input id="aFa" placeholder="کپشن فارسی (اختیاری)" dir="rtl">
       <input id="aNote" placeholder="Place / year, e.g. Porto, 2026 (optional)">
       <div><button class="btn pri" id="aBtn" type="button">Add photo</button> <span class="msg" id="aMsg"></span></div>
     </div>
@@ -172,20 +181,21 @@ textarea{width:100%;min-height:180px;font:13px/1.45 ui-monospace,Menlo,monospace
 {
 const T = {
   en:{nav_gallery:"Gallery",nav_about:"About",tab_photo:"Photography",tab_art:"Art & graphics",title_photo:"Photographs",sub_photo:"Moments, places and light, collected along the way.",title_art:"Art & graphics",sub_art:"Paintings, drawings and digital work.",empty:"New work coming soon.",sub_all:"All",sub_bw:"Black & white",sub_color:"Colour",ig:"Follow on Instagram",about_h:"About",about_p:"I’m Saeed, an applied data scientist based in Porto, Portugal, and a former astronomer. I spent years studying the light of distant stars. Now I work with data, and in my free time I follow light with a camera and a brush. Here I share my photographs and my artwork."},
-  pt:{nav_gallery:"Galeria",nav_about:"Sobre",tab_photo:"Fotografia",tab_art:"Arte e gráfica",title_photo:"Fotografias",sub_photo:"Momentos, lugares e luz, recolhidos pelo caminho.",title_art:"Arte e gráfica",sub_art:"Pinturas, desenhos e trabalho digital.",empty:"Novos trabalhos em breve.",sub_all:"Todas",sub_bw:"Preto e branco",sub_color:"Cor",ig:"Segue no Instagram",about_h:"Sobre",about_p:"Sou o Saeed, cientista de dados aplicado, a viver no Porto, e antigo astrónomo. Passei anos a estudar a luz de estrelas distantes. Hoje trabalho com dados e, nos tempos livres, sigo a luz com a câmara e o pincel. Aqui partilho as minhas fotografias e os meus trabalhos de arte."}
+  pt:{nav_gallery:"Galeria",nav_about:"Sobre",tab_photo:"Fotografia",tab_art:"Arte e gráfica",title_photo:"Fotografias",sub_photo:"Momentos, lugares e luz, recolhidos pelo caminho.",title_art:"Arte e gráfica",sub_art:"Pinturas, desenhos e trabalho digital.",empty:"Novos trabalhos em breve.",sub_all:"Todas",sub_bw:"Preto e branco",sub_color:"Cor",ig:"Segue no Instagram",about_h:"Sobre",about_p:"Sou o Saeed, cientista de dados aplicado, a viver no Porto, e antigo astrónomo. Passei anos a estudar a luz de estrelas distantes. Hoje trabalho com dados e, nos tempos livres, sigo a luz com a câmara e o pincel. Aqui partilho as minhas fotografias e os meus trabalhos de arte."},
+  fa:{nav_gallery:"گالری",nav_about:"درباره",tab_photo:"عکاسی",tab_art:"نقاشی و گرافیک",title_photo:"عکس‌ها",sub_photo:"لحظه‌ها، مکان‌ها و نور، گردآمده در راه.",title_art:"نقاشی و گرافیک",sub_art:"نقاشی، طراحی و آثار دیجیتال.",empty:"آثار تازه به‌زودی.",sub_all:"همه",sub_bw:"سیاه‌وسفید",sub_color:"رنگی",ig:"دنبال کردن در اینستاگرام",about_h:"درباره",about_p:"من سعید هستم، دانشمند داده‌ی کاربردی ساکن پورتو در پرتغال، و منجم سابق. سال‌ها نور ستاره‌های دور را مطالعه کردم. حالا با داده کار می‌کنم و در وقت آزادم با دوربین و قلم‌مو دنبال نور می‌روم. اینجا عکس‌ها و آثار هنری‌ام را به اشتراک می‌گذارم."}
 };
 let lang = "en", photos = [], cur = 0, sec = "photo", sub = "all", view = [];
 const catOf = p => p.cat === "art" ? "art" : "photo";
-try { lang = localStorage.getItem("artsaeed-lang") || ((navigator.language||"").startsWith("pt") ? "pt" : "en"); } catch(e) {}
+try { lang = localStorage.getItem("artsaeed-lang") || (/^pt/.test(navigator.language||"") ? "pt" : (/^fa/.test(navigator.language||"") ? "fa" : "en")); } catch(e) {}
 
 // Google Drive link or id -> image URL
 const driveId = s => { s = String(s||"").trim(); const m = s.match(/\/d\/([\w-]{10,})/) || s.match(/[?&]id=([\w-]{10,})/); return m ? m[1] : (/^[\w-]{10,}$/.test(s) ? s : ""); };
 const src = (p, w) => { if (p.src) return p.src; const id = driveId(p.drive); return id ? `https://lh3.googleusercontent.com/d/${id}=w${w}` : ""; };
-const capOf = p => { const c = p.caption || {}; return { t: c[lang] || c.en || c.pt || "", n: p.note || "" }; };
+const capOf = p => { const c = p.caption || {}; return { t: c[lang] || c.en || c.pt || c.fa || "", n: p.note || "" }; };
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
 function applyLang(){
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
   document.querySelectorAll("[data-t]").forEach(e => { const v = T[lang][e.dataset.t]; if (v) e.textContent = v; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   render(); if (lb.classList.contains("on")) show(cur);
@@ -251,7 +261,7 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 
 // editor (open with #edit)
 const rows = document.getElementById("rows"), json = document.getElementById("json");
-const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "" }; if (p.note) o.note = p.note; if (p.cat === "art") o.cat = "art"; if (p.tone) o.tone = p.tone; return o; });
+const clean = () => photos.map(p => { const o = {}; if (p.drive) o.drive = p.drive; if (p.src) o.src = p.src; o.caption = { en: (p.caption||{}).en || "", pt: (p.caption||{}).pt || "", fa: (p.caption||{}).fa || "" }; if (p.note) o.note = p.note; if (p.cat === "art") o.cat = "art"; if (p.tone) o.tone = p.tone; return o; });
 function renderEd(){
   rows.textContent = "";
   photos.forEach((p, i) => {
@@ -259,7 +269,7 @@ function renderEd(){
     const mid = el("div");
     const fld = (lab, val, set) => { const l = el("label", "", lab), inp = el("input"); inp.value = val || ""; inp.oninput = () => { set(inp.value); sync(); render(); }; l.append(inp); return l; };
     p.caption = p.caption || {};
-    mid.append(fld("English", p.caption.en, v => p.caption.en = v), fld("Português", p.caption.pt, v => p.caption.pt = v), fld("Place / year", p.note, v => p.note = v));
+    mid.append(fld("English", p.caption.en, v => p.caption.en = v), fld("Português", p.caption.pt, v => p.caption.pt = v), fld("فارسی", p.caption.fa, v => p.caption.fa = v), fld("Place / year", p.note, v => p.note = v));
     const sl = el("label", "", "Section"), sel = el("select");
     [["bw","Photography · black & white"],["color","Photography · colour"],["art","Art & graphics"]].forEach(([v,t]) => { const o = el("option", "", t); o.value = v; sel.append(o); });
     sel.value = catOf(p) === "art" ? "art" : (p.tone === "bw" ? "bw" : "color");
@@ -281,8 +291,8 @@ const upd = () => { render(); renderEd(); };
 document.getElementById("aBtn").onclick = () => {
   const link = document.getElementById("aLink").value, msg = document.getElementById("aMsg");
   if (!driveId(link)) { msg.textContent = "That doesn’t look like a Google Drive link."; return; }
-  photos.unshift({ drive: link.trim(), caption: { en: document.getElementById("aEn").value.trim(), pt: document.getElementById("aPt").value.trim() }, note: document.getElementById("aNote").value.trim() });
-  ["aLink","aEn","aPt","aNote"].forEach(id => document.getElementById(id).value = "");
+  photos.unshift({ drive: link.trim(), caption: { en: document.getElementById("aEn").value.trim(), pt: document.getElementById("aPt").value.trim(), fa: document.getElementById("aFa").value.trim() }, note: document.getElementById("aNote").value.trim() });
+  ["aLink","aEn","aPt","aFa","aNote"].forEach(id => document.getElementById(id).value = "");
   msg.textContent = "Added. Remember to Copy JSON."; upd();
 };
 document.getElementById("copy").onclick = async () => {
